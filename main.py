@@ -1,33 +1,32 @@
-#!/usr/bin/env python3
-"""u-crisp-walrus-32-your-pillow-texts-you-at-midnight-a9547364 -- make.fun entry for "Your Pillow Texts You at Midnight".
-
-The entry text is the pillow's midnight voice with a sharp timing punchline: drool and cold-side flipping, then the twist that the ex is somehow the toxic one; ends with a period as required.
-
-This program writes that text, byte for byte, to <output>/entry.txt,
-so every run produces the exact same file: deterministic, no network,
-no randomness, no clock. Python 3.13, standard library only.
-The text is 81 characters, inside the gate of 1 to 140.
-
-Outside the grader's sandbox, MAKEFUN_OUTPUT_DIR stands in for
-/output:
-    mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
-"""
-
+"""Midnight text from a pillow: drool, the cold side, the toxic ex."""
 import os
-from pathlib import Path
-
-ENTRY = 'You drool on me, flip me for the cold side, and still call your ex the toxic one.'
-
-
-def main() -> None:
-    os.umask(0o022)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_dir.chmod(0o755)
-    entry_file = out_dir / "entry.txt"
-    entry_file.write_text(ENTRY, encoding="utf-8")
-    entry_file.chmod(0o644)
+import sys
+LINE = (
+    "u up? It's me, your pillow. Flip me for the cold side, wipe the "
+    "drool, and stop texting your toxic ex — I'm the one who stays."
+)
+MAX_CHARS = 140
+def output_path() -> str:
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.path.join(folder, "entry.txt")
+def check(line: str) -> None:
+    if not line.strip():
+        raise ValueError("entry must not be blank")
+    if len(line) + 1 > MAX_CHARS:
+        raise ValueError(f"entry is {len(line) + 1} chars, gate is {MAX_CHARS}")
+    if "\n" in line:
+        raise ValueError("one midnight text, one line")
+    if not line.endswith("."):
+        raise ValueError("the pillow signs off with a period")
+def main() -> int:
+    check(LINE)
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(LINE + "\n")
+    print(LINE)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

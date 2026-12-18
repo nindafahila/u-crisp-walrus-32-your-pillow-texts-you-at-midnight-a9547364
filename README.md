@@ -12,7 +12,7 @@ One line: the pillow's midnight text about drool, the cold side, and the toxic e
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-`main.py` (Python 3.13, standard library only, no network, no randomness) writes the entry text to `/output/entry.txt` — 81 characters, inside the gate's 1–140 characters — so both grader runs write identical bytes.
+`main.py` (Python 3.13, standard library only, no network, no randomness) writes the entry text to `/output/entry.txt` — 126 characters, inside the gate's 1–140 characters — so both grader runs write identical bytes.
 
 ---
 
